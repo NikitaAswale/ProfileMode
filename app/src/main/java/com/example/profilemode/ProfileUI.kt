@@ -1,5 +1,6 @@
 package com.example.profilemode
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,9 +19,12 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.sharp.Person
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -69,7 +73,7 @@ fun ProfileUI(){
             }
         }
 
-        Spacer(modifier = Modifier.height(2.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -88,7 +92,7 @@ fun ProfileUI(){
                 color = Color.Gray)
         }
 
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         Card (
             modifier = Modifier
@@ -114,17 +118,30 @@ fun ProfileUI(){
                        color = Color(0xFF87CEEB))
                }
 
-                Column (modifier = Modifier.padding(end = 12.dp)){
-                    Text(text = "DISCOVERY",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.Black,
-                        modifier = Modifier.padding(top = 12.dp))
+                Row (modifier = Modifier.padding(end = 12.dp),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically){
+                    Column {
+                        Text(
+                            text = "DISCOVERY",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.Black,
+                            modifier = Modifier.padding(top = 12.dp)
+                        )
 
-                    Text(text = "ON",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFF87CEEB))
+                        Text(
+                            text = "ON",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF87CEEB)
+                        )
+                    }
+                    Icon(
+                        imageVector = Icons.Sharp.Person,
+                        contentDescription = "",
+                        modifier = Modifier.height(32.dp).width(32.dp)
+                    )
                 }
             }
 
@@ -137,7 +154,11 @@ fun ProfileUI(){
                     contentDescription = "",
                     modifier = Modifier.height(48.dp).width(48.dp))
 
-                Column {
+                Column(
+                    modifier = Modifier,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ){
                     Icon(imageVector = Icons.Default.AccountCircle,
                         contentDescription = "",
                         modifier = Modifier.height(120.dp).width(120.dp)
@@ -145,7 +166,7 @@ fun ProfileUI(){
                     Text(text = "John Smith",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center)
+                        )
                 }
                 Icon(imageVector = Icons.Default.AddCircle,
                     contentDescription = "",
@@ -180,6 +201,77 @@ fun ProfileUI(){
                     fontWeight = FontWeight.Bold,
                     color = Color.Black,
                      modifier = Modifier.padding(bottom = 8.dp))
+
+                Text(text = "About Me",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF87CEEB))
+
+                Text(text = "Lorem ipsum dolar sit amet, consectetur adipiscing elit, sed do elusmod tempor incididunt ut labore et dolore magna",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.Black,
+                    modifier = Modifier.padding(bottom = 8.dp))
+            }
+        }
+
+        Row (
+            modifier = Modifier
+                .fillMaxSize()
+                .background(color = Color.Black),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.Top
+        ){
+            Row (
+                modifier = Modifier.padding(12.dp)
+            ){
+                Icon(
+                    imageVector = Icons.Default.Place,
+                    contentDescription = "",
+                    modifier = Modifier.height(48.dp).width(48.dp),
+                    tint = Color(0xFF87CEEB)
+                )
+                Column {
+                    Text(
+                        text = "DISCOVERY",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+
+                    Text(
+                        text = "ON",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF87CEEB),
+                        modifier = Modifier.padding(bottom = 8.dp)
+                    )
+                }
+            }
+
+            Row (modifier = Modifier.padding(12.dp)){
+                Column {
+                    Text(
+                        text = "SHARING",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+
+                    Text(
+                        text = "ACTIVE",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF87CEEB),
+                        modifier = Modifier.padding(bottom = 8.dp)
+                    )
+                }
+                    Icon(
+                        imageVector = Icons.Default.Place,
+                        contentDescription = "",
+                        modifier = Modifier.height(48.dp).width(48.dp),
+                        tint = Color(0xFF87CEEB)
+                    )
             }
         }
     }
